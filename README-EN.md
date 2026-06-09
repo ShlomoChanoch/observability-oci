@@ -154,13 +154,29 @@ scrape_configs:
 
 `http://localhost:9090/`
 
+![01](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/01.png)
+
 2. If Prometheus is running, it should be collecting metrics from the Node Exporter on your OCI VM. You can test this by going to `http://localhost:9090/targets` and looking for the `oci_vm_metrics` job. It should show the status "UP" for the target with your VM's public IP.
 
+![02](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/02.png)
+
 3. Now access Grafana at `http://localhost:3000/` with user `admin` and password `admin` (or the password you set in the environment variable). This password will be changed on first login.
+
+![03](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/03.png)
 
 4. In Grafana, add Prometheus as a data source:
 Go to Connections, Data Sources, Add Data Source, choose Prometheus and configure the URL as `http://prometheus:9090` (because Grafana and Prometheus are on the same Docker network, it can resolve by service name).
 
 5. Save the data source. Now click the + Sign and then Import Dashboard (or just go to `http://localhost:3000/dashboards/import`), and import a pre-made dashboard for Node Exporter, such as [Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/).
 
+![04](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/04.png)
+
 6. If everything is correct, Grafana will be able to connect to Prometheus and you can create dashboards using the metrics collected from your OCI VM.
+
+![05](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/05.png)
+![06](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/06.png)
+![07](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/07.png)
+![08](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/08.png)
+![09](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/09.png)
+![10](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/10.png)
+![11](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/11.png)
