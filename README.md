@@ -154,14 +154,31 @@ scrape_configs:
 
 `http://localhost:9090/`
 
+![01](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/01.png)
+
 2. Se o Prometheus estiver rodando, ele deve estar coletando as métricas do Node Exporter da sua VM OCI. Você pode testar isso indo em `http://localhost:9090/targets` e procurando pelo job `oci_vm_metrics`. Ele deve mostrar o status "UP" para o target com o IP público da sua VM.
 
+![02](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/02.png)
+
 3. Agora acesse o Grafana em `http://localhost:3000/` com o usuário `admin` e a senha `admin` (ou a senha que você definiu na variável de ambiente). Essa senha vai mudar no primeiro login.
+
+![03](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/03.png)
 
 4. No Grafana, adicione o Prometheus como fonte de dados:
 Vá em Connections, Data Sources, Add Data Source, escolha Prometheus e configure a URL como `http://prometheus:9090` (porque o Grafana e o Prometheus estão na mesma rede Docker, ele consegue resolver pelo nome do serviço).
 
 5. Salve a fonte de dados. Agora clique no Sinal de + e em Import Dashboard (ou apenas acesse `http://localhost:3000/dashboards/import`), e importe um dashboard pré-feito para Node Exporter, como o [Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/).
 
+![04](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/04.png)
+
 6. Se tudo estiver certo, o Grafana vai conseguir se conectar ao Prometheus e você poderá criar painéis usando as métricas coletadas da sua VM OCI.
+
+![05](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/05.png)
+![06](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/06.png)
+![07](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/07.png)
+![08](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/08.png)
+![09](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/09.png)
+![10](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/10.png)
+![11](https://github.com/ShlomoChanoch/observability-oci/blob/main/imgs/11.png)
+
 
